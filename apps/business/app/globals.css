@@ -1,0 +1,318 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global theme tokens and premium foundations */
+:root,
+:root[data-theme='light'] {
+  /* Design tokens - light */
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --muted: #f1f5f9;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --primary: #2563eb;
+  --primary-600: #2563eb;
+  --primary-500: #3b82f6;
+  --accent: #38bdf8;
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --error: #dc2626;
+  --border: #e2e8f0;
+
+  /* Semantic component tokens */
+  --button-primary-bg: #2563eb;
+  --button-primary-text: #ffffff;
+  --button-primary-hover: #1d4ed8;
+  --button-secondary-bg: #f1f5f9;
+  --button-secondary-text: #0f172a;
+  --button-success-bg: #16a34a;
+  --button-success-text: #ffffff;
+  --button-success-hover: #15803d;
+  --button-danger-bg: #dc2626;
+  --button-danger-text: #ffffff;
+  --button-danger-hover: #b91c1c;
+  --button-warning-bg: #f59e0b;
+  --button-warning-text: #ffffff;
+  --button-warning-hover: #d97706;
+
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --table-row-hover: #f8fafc;
+
+  --input-bg: #ffffff;
+  --input-border: #e2e8f0;
+  --input-text: #0f172a;
+
+  --focus-ring: #2563eb;
+
+  --banner-locked-bg: #fdf2f8;
+  --banner-locked-text: #9d174d;
+
+  --success-bg: #ecfdf5;
+  --success-text: #065f46;
+  --warning-bg: #fffbeb;
+  --warning-text: #92400e;
+  --error-bg: #fef2f2;
+  --error-text: #991b1b;
+}
+
+:root[data-theme='dark'] {
+  /* Design tokens - dark */
+  --bg: #0f172a;
+  --surface: #111827;
+  --muted: #0b1220;
+  --text: #e5e7eb;
+  --text-muted: #94a3b8;
+  --primary: #3b82f6;
+  --primary-600: #2563eb;
+  --primary-500: #60a5fa;
+  --accent: #22d3ee;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --error: #f87171;
+  --border: #1f2937;
+
+  /* Semantic component tokens */
+  --button-primary-bg: #3b82f6;
+  --button-primary-text: #0b1220;
+  --button-primary-hover: #2563eb;
+  --button-secondary-bg: #0b1220;
+  --button-secondary-text: #e5e7eb;
+  --button-success-bg: #22c55e;
+  --button-success-text: #0b1220;
+  --button-success-hover: #16a34a;
+  --button-danger-bg: #f87171;
+  --button-danger-text: #0b1220;
+  --button-danger-hover: #dc2626;
+  --button-warning-bg: #fbbf24;
+  --button-warning-text: #0b1220;
+  --button-warning-hover: #f59e0b;
+
+  --card-bg: #111827;
+  --card-border: #1f2937;
+  --table-row-hover: #0b1220;
+
+  --input-bg: #0b1220;
+  --input-border: #1f2937;
+  --input-text: #e5e7eb;
+
+  --focus-ring: #60a5fa;
+
+  --banner-locked-bg: #3b0a2a;
+  --banner-locked-text: #f472b6;
+
+  --success-bg: #052e1b;
+  --success-text: #34d399;
+  --warning-bg: #3a2700;
+  --warning-text: #fbbf24;
+  --error-bg: #3f0a0a;
+  --error-text: #fca5a5;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    color: var(--text);
+    background: var(--bg);
+    font-family:
+      'Inter',
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+
+    /* Safe area insets for notched devices */
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+
+    /* Prevent overscroll bounce on iOS */
+    overscroll-behavior-y: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  a:hover {
+    color: var(--primary);
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+  }
+
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: 16px; /* Prevent zoom on iOS */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+  }
+
+  /* Checkbox styling */
+  input[type='checkbox'] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.25rem;
+    background-color: var(--input-bg);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+  }
+
+  input[type='checkbox']:checked {
+    background-color: currentColor;
+    border-color: currentColor;
+  }
+
+  input[type='checkbox']:checked::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 0.375rem;
+    height: 0.625rem;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: translate(-50%, -60%) rotate(45deg);
+  }
+
+  input[type='checkbox']:focus {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  input[type='checkbox']:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Focus visible styles for accessibility */
+  *:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* Mobile-friendly utilities */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-left {
+    padding-left: env(safe-area-inset-left);
+  }
+
+  .safe-right {
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--surface) 0%,
+      var(--muted) 50%,
+      var(--surface) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  /* Card hover elevation */
+  .card-hover {
+    transition: all 200ms ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+  }
+}
+
+/* Global scrollbar + selection styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+::selection {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background: var(--primary);
+  color: #ffffff;
+}
+

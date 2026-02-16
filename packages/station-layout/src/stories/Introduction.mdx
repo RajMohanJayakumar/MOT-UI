@@ -1,0 +1,114 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Introduction" />
+
+# @mot/station-layout - Konva Canvas Components
+
+Welcome to the **Station Layout** package Storybook! This package provides high-performance canvas components
+for building and displaying station/seating layouts using [react-konva](https://konvajs.org/docs/react/).
+
+## Overview
+
+This package exposes two main canvas components for different use cases:
+
+### 1. FlexibleCanvas
+A **freeform drag-drop canvas** for positioning stations anywhere on the canvas.
+- Stations can be dragged and dropped freely
+- Resize and rotate stations using transform handles
+- Automatic collision detection prevents overlapping
+- Grid snapping for precise positioning
+- Undo/Redo support with keyboard shortcuts
+- Multiple seat style rendering (standard, armchair, bench, stool, cinema)
+
+**Best for:** Restaurants, cafes, bars, and custom venue layouts where stations need free positioning.
+
+### 2. StructuredCanvas
+A **theatre-style row-based canvas** for organized seating arrangements.
+- Automatic row and section organization
+- Pricing zone visualization with color coding
+- Bulk seat selection (Shift+Click)
+- Pathway/aisle indicators between rows
+- Booking status display (available, booked, disabled)
+- Screen/stage indicator
+
+**Best for:** Cinemas, theatres, concert halls, and venues with structured seating.
+
+## Key Features
+
+| Feature | FlexibleCanvas | StructuredCanvas |
+|---------|---------------|------------------|
+| Free positioning | ✅ | ❌ |
+| Drag & drop | ✅ | ❌ |
+| Resize/Rotate | ✅ | ❌ |
+| Grid snapping | ✅ | ❌ |
+| Row organization | ❌ | ✅ |
+| Section grouping | ❌ | ✅ |
+| Pricing zones | ❌ | ✅ |
+| Bulk selection | ❌ | ✅ |
+| Pathways/Aisles | ❌ | ✅ |
+| Collision detection | ✅ | N/A |
+| Undo/Redo | ✅ | ❌ |
+| Zoom/Pan | ✅ | ✅ |
+
+## Station Types
+
+Both canvases support multiple station types with distinct visual representations:
+
+- **🪑 Seat/Chair** - Individual seating with customizable seat styles
+- **🍽️ Table** - Rectangular tables with rounded corners
+- **🍺 Counter** - Bar/service counters
+- **🚪 Room** - Private rooms with door indicator
+- **📺 Screen** - Stage or screen areas
+- **📦 Generic** - Custom/generic stations
+
+## Seat Styles
+
+The FlexibleCanvas supports 5 distinct seat rendering styles:
+
+1. **Standard** - Basic seat shape
+2. **Armchair** - Seat with armrests
+3. **Bench** - Long bench seating
+4. **Stool** - Bar stool or high chair
+5. **Cinema** - Folding cinema seat
+
+## Pricing Zones
+
+The StructuredCanvas includes built-in pricing zone support:
+
+- **VIP** (2x base price) - Gold/orange color
+- **Premium** (1.5x base price) - Blue color
+- **Balcony** (1.3x base price) - Purple color
+- **Standard** (1x base price) - Teal color
+- **Economy** (0.8x base price) - Gray color
+
+## Getting Started
+
+```tsx
+import { FlexibleCanvas, StructuredCanvas } from '@mot/station-layout';
+
+// Freeform layout
+<FlexibleCanvas
+  stations={stations}
+  width={800}
+  height={600}
+  showGrid={true}
+  seatStyle="standard"
+  onStationSelect={(id) => console.log('Selected:', id)}
+/>
+
+// Theatre-style layout
+<StructuredCanvas
+  stations={stations}
+  width={900}
+  height={700}
+  showPricingZones={true}
+  showPathways={true}
+  enableBulkSelect={true}
+  onStationSelect={(id) => console.log('Selected:', id)}
+/>
+```
+
+## Explore the Stories
+
+Use the sidebar to explore the different stories and see the components in action!
+

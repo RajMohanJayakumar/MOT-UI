@@ -1,0 +1,29 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "skipLibCheck": true,
+    "paths": {
+      "@/*": ["./*"],
+      "@mot/api-client": ["../../packages/api-client/src"],
+      "@mot/api-client/native": ["../../packages/api-client/src/native"],
+      "@mot/auth": ["../../packages/auth/src"],
+      "@mot/auth/native": ["../../packages/auth/src/native"],
+      "@mot/types": ["../../packages/types/src"],
+      "@mot/utils": ["../../packages/utils/src"],
+      "@mot/i18n": ["../../packages/i18n/src"],
+      "@mot/ui-native": ["../../packages/ui-native/src"]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts",
+    "nativewind-env.d.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
+

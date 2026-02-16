@@ -1,0 +1,45 @@
+{
+  "name": "@mot/station-layout",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint --ext .ts,.tsx -c ../config/eslint/react.js src",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf .turbo node_modules storybook-static",
+    "storybook": "dotenv -e .env.local -- storybook dev -p ${STORYBOOK_PORT:-6006}",
+    "build-storybook": "storybook build -o storybook-static"
+  },
+  "dependencies": {
+    "@mot/canvas": "workspace:*",
+    "@mot/types": "workspace:*",
+    "clsx": "^2.1.1",
+    "konva": "^10.0.12",
+    "react-konva": "^19.2.1",
+    "tailwind-merge": "^2.6.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@mot/config": "workspace:*",
+    "@storybook/addon-a11y": "^8.4.0",
+    "@storybook/addon-essentials": "^8.4.0",
+    "@storybook/addon-interactions": "^8.4.0",
+    "@storybook/react": "^8.4.0",
+    "@storybook/react-vite": "^8.4.0",
+    "@storybook/test": "^8.4.0",
+    "@types/node": "^20.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "dotenv-cli": "^11.0.0",
+    "storybook": "^8.4.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.4.0"
+  }
+}
